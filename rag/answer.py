@@ -11,10 +11,10 @@ from rag.retrieve import TOP_K, Retrieved, retrieve
 
 load_dotenv(override=True)  # .env is this project's source of truth; beat any stale shell vars
 
-# Opus 4.8 per the claude-api skill's default. This is the cost lever: for this
-# grounded-QA task (especially in repeated eval runs), claude-sonnet-4-6 or
-# claude-haiku-4-5 are much cheaper with likely negligible quality loss.
-ANSWER_MODEL = "claude-opus-4-8"
+# Cost lever for this grounded-QA task. Sonnet 4.6 ($3/$15 per 1M) is the
+# default for cheap eval iteration; bump to claude-opus-4-8 for max quality, or
+# drop to claude-haiku-4-5 ($1/$5) for the cheapest runs.
+ANSWER_MODEL = "claude-sonnet-4-6"
 MAX_TOKENS = 1024  # manual answers are short; caps cost and stays well under timeout limits
 
 SYSTEM_PROMPT = """You answer questions about a car owner's manual using only the provided excerpts.
