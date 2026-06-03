@@ -12,7 +12,7 @@ from rag.index import EMBED_MODEL, get_collection
 
 load_dotenv(override=True)  # .env is this project's source of truth; beat any stale shell vars
 
-TOP_K = 5
+TOP_K = 12
 
 
 @dataclass
