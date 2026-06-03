@@ -1,6 +1,6 @@
 anthropic
 openai
 chromadb
-pdfplumber
+pymupdf4llm
 tiktoken
 python-dotenv
