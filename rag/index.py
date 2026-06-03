@@ -8,7 +8,7 @@ from openai import OpenAI
 
 from rag.extract import Chunk, load_chunks
 
-load_dotenv()
+load_dotenv(override=True)  # .env is this project's source of truth; beat any stale shell vars
 
 CHROMA_PATH = Path("data/chroma")
 COLLECTION_NAME = "manual"

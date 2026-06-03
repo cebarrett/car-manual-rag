@@ -1,23 +1,29 @@
-"""Thin CLI over rag.retrieve. Step 6 will add Claude-generated answers here;
-for now it's a retrieval inspector so we can debug what comes back."""
+"""Thin CLI over the RAG pipeline: retrieve chunks, then generate a cited answer.
+Use --show-chunks to inspect what was retrieved before the answer (retrieval debugging)."""
 from __future__ import annotations
 
 import argparse
 
-from rag.retrieve import TOP_K, format_retrieved, retrieve
+from rag.answer import answer
+from rag.retrieve import TOP_K, format_retrieved
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Query the car manual (retrieval only, for now)")
+    parser = argparse.ArgumentParser(description="Ask the car manual a question")
     parser.add_argument("query", help="question to ask the manual")
     parser.add_argument("--top-k", type=int, default=TOP_K, help=f"chunks to retrieve (default {TOP_K})")
-    parser.add_argument("--full", action="store_true", help="print full chunk text instead of a preview")
+    parser.add_argument("--show-chunks", action="store_true", help="print retrieved chunks before the answer")
+    parser.add_argument("--full", action="store_true", help="with --show-chunks, print full chunk text")
     args = parser.parse_args()
 
-    results = retrieve(args.query, top_k=args.top_k)
-    print(f"Query: {args.query!r}")
-    print(f"Retrieved {len(results)} chunks:")
-    print(format_retrieved(results, preview=0 if args.full else 400))
+    result = answer(args.query, top_k=args.top_k)
+
+    if args.show_chunks:
+        print(f"Retrieved {len(result.retrieved)} chunks:")
+        print(format_retrieved(result.retrieved, preview=0 if args.full else 400))
+        print("\n" + "=" * 60 + "\nANSWER\n" + "=" * 60)
+
+    print(result.text)
 
 
 if __name__ == "__main__":
