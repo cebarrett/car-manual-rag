@@ -1,0 +1,6 @@
+anthropic
+openai
+chromadb
+pdfplumber
+tiktoken
+python-dotenv
